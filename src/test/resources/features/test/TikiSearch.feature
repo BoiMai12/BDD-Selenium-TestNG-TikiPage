@@ -8,5 +8,6 @@ Feature: Tiki Search
     Examples:
     |url                | product_search| result_search  |
     |https://tiki.vn/   | Iphone 17     | Apple iPhone 17|
+#    |https://tiki.vn/   | Iphone 18     | Apple iPhone 18|
 
 

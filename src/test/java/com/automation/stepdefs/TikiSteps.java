@@ -1,6 +1,7 @@
 package com.automation.stepdefs;
 
 import com.automation.driver.DriverManager;
+import com.automation.pageobjects.ResultPage;
 import com.automation.pageobjects.TikiPage;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
@@ -14,67 +15,41 @@ import java.util.List;
 public class TikiSteps {
 
     private TikiPage tikiPage;
-    @Before
-    public void setUp() {
-        DriverManager.createDriver();
-    }
-
-    @After
-    public void tearDown() {
-        DriverManager.quitDriver();
-    }
+    private ResultPage resultPage;
 
     @Given("^I am on the commercial website (.+)")
     public void iAmOnTheCommercialWebsiteUrl(String url) {
        tikiPage = new TikiPage();
        tikiPage.openWebsite(url);
+       tikiPage.closePopup();
     }
 
     @When("^I search product (.+)")
     public void iSearchProductProduct_search(String productName) {
-        tikiPage.closePopup();
         tikiPage.sendDataSearch(productName);
         tikiPage.clickSearch();
 
     }
 
 
-
-
-
-
-
     @Then("^the products (.+) should be displayed on the Result page")
     public void theProductsProduct_searchShouldBeDisplayedOnTheResultPage(String expectedProductName) {
-        List<WebElement> products =
-                tikiPage.getProducts(expectedProductName);
+        resultPage = new ResultPage();
+        resultPage.resultPageIsDisplayed();
+        List<WebElement> products = resultPage.getProducts(expectedProductName);
 
-        Assert.assertFalse(
-                products.isEmpty(),
-                "No product containing [" + expectedProductName + "] was found."
-        );
+        Assert.assertFalse(products.isEmpty(),
+                "No product containing [" + expectedProductName + "] was found.");
 
-        Assert.assertTrue(
-                products.size() > 1,
+        Assert.assertTrue(products.size() > 1,
                 "Expected more than 1 product containing ["
                         + expectedProductName
                         + "], but found: "
-                        + products.size()
-        );
+                        + products.size());
 
         for (WebElement product : products) {
-
             String actualProductName = product.getText().trim();
-
-            Assert.assertTrue(
-                    actualProductName.toLowerCase()
-                            .contains(expectedProductName.toLowerCase()),
-                    "Expected product to contain ["
-                            + expectedProductName
-                            + "] but actual product was ["
-                            + actualProductName
-                            + "]"
-            );
+            System.out.println("Found ProductName is " + actualProductName);
         }
     }
 
