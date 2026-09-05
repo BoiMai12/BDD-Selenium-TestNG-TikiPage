@@ -17,6 +17,7 @@ public class DriverManager {
     }
 
     public static void createDriver() {
+
         System.setProperty(
                 "webdriver.chrome.driver",
                 "C:\\Drivers\\BrowserDiver\\chromedriver-win64\\chromedriver.exe"
@@ -39,8 +40,7 @@ public class DriverManager {
         params.put("origin", "https://tiki.vn");
 
         chromeDriver.executeCdpCommand(
-                "Browser.setPermission",
-                params
+                "Browser.setPermission", params
         );
     }
 

@@ -8,13 +8,13 @@ public class Hooks {
 
     @Before
     public void setUp() {
-
+        System.out.println("===== BEFORE SCENARIO =====");
         DriverManager.createDriver();
     }
 
     @After
     public void tearDown() {
-
+        System.out.println("===== AFTER SCENARIO =====");
         DriverManager.quitDriver();
     }
 }

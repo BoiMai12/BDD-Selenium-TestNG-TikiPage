@@ -3,8 +3,11 @@ package com.automation;
 import io.cucumber.testng.*;
 
 @CucumberOptions(
-        glue = "com.automation.stepdefs",
-        features = "src/test/resources/features/test/TikiSearch.feature",
+        glue = {
+                "com.automation.stepdefs",
+                "com.automation.hooks"
+        },
+        features = "src/test/resources/features/test/BookSeller.feature",
         plugin = {
                 "pretty",
                 "html:reports/tests/cucumber/cucumber-pretty.html",
