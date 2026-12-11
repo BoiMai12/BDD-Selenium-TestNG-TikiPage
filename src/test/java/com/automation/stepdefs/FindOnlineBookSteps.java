@@ -1,10 +1,14 @@
 package com.automation.stepdefs;
 
 import com.automation.pageobjects.NhaSachOnline;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
+
+import java.util.Collections;
+import java.util.List;
 
 public class FindOnlineBookSteps {
 
@@ -27,6 +31,11 @@ public class FindOnlineBookSteps {
 //            Assert.assertTrue(nhaSachOnline.isSellerCategoryDisplay(bookCategory), " Expected menu   "+ actualPage+"");
 
             nhaSachOnline.clickCategory(bookCategory);
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @And("Pick random the product after filter the seller")
@@ -42,5 +51,22 @@ public class FindOnlineBookSteps {
         );
 //        Assert.assertEquals(actualSellerLabel, seller, " Seller label is correct");
 
+    }
+
+    @And("Get all price of the list book and find the lowest price")
+    public void getAllPriceOfTheListBookAndFindTheLowestPrice() {
+        List<Integer> prices =
+                nhaSachOnline.getProductPrices();
+
+        Assert.assertFalse(
+                prices.isEmpty(),
+                "No product prices were found."
+        );
+
+        System.out.println("All prices: " + prices);
+
+        int lowestPrice = Collections.min(prices);
+
+        System.out.println("Lowest price: " + lowestPrice);
     }
 }

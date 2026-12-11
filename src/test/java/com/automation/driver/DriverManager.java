@@ -23,25 +23,27 @@ public class DriverManager {
                 "C:\\Drivers\\BrowserDiver\\chromedriver-win64\\chromedriver.exe"
         );
 
+
+        if (driver != null) {
+            return;
+        }
+
         ChromeOptions options = new ChromeOptions();
+
+        Map<String, Object> prefs = new HashMap<>();
+
+        // Block location permission
+        prefs.put("profile.default_content_setting_values.geolocation", 2);
+
+        // Block notifications
+        prefs.put("profile.default_content_setting_values.notifications", 2);
+
+        options.setExperimentalOption("prefs", prefs);
+
         options.addArguments("--incognito");
+        options.addArguments("--start-maximized");
 
         driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
-
-        ChromeDriver chromeDriver = (ChromeDriver) driver;
-
-        Map<String, Object> permission = new HashMap<>();
-        permission.put("name", "geolocation");
-
-        Map<String, Object> params = new HashMap<>();
-        params.put("permission", permission);
-        params.put("setting", "denied");
-        params.put("origin", "https://tiki.vn");
-
-        chromeDriver.executeCdpCommand(
-                "Browser.setPermission", params
-        );
     }
 
     public static WebDriver getDriver() {
@@ -56,7 +58,6 @@ public class DriverManager {
     }
 
     public static void quitDriver() {
-
         if (driver != null) {
             driver.quit();
             driver = null;

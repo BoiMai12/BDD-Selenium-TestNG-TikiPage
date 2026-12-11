@@ -1,5 +1,6 @@
 Feature: Tiki Search
 
+  @sanity
   Scenario Outline: Homepage - verify the search function
     Given I am on the commercial website <url>
     When I search product <product_search>

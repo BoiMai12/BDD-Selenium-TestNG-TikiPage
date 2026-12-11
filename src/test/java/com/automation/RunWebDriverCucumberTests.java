@@ -8,6 +8,7 @@ import io.cucumber.testng.*;
                 "com.automation.hooks"
         },
         features = "src/test/resources/features/test/BookSeller.feature",
+        tags = "@regression",
         plugin = {
                 "pretty",
                 "html:reports/tests/cucumber/cucumber-pretty.html",

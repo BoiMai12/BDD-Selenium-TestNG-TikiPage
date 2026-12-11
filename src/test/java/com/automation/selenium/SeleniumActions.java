@@ -2,9 +2,11 @@ package com.automation.selenium;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -28,6 +30,19 @@ public class SeleniumActions {
 
     public List<WebElement> findElements(By locator) {
         return webDriver.findElements(locator);
+    }
+
+    public List<String> dropdownlist(By locator){
+        Select dropdownlist = new Select(findElement(locator));
+        List<WebElement> optionItems = dropdownlist.getOptions();
+        List <String> actualList = new ArrayList<>();
+
+        for (WebElement element: optionItems){
+            String itemData = element.getText();
+            actualList.add(itemData);
+        }
+        return  actualList;
+
     }
 
     public WebElement waitForVisible(By locator) {
